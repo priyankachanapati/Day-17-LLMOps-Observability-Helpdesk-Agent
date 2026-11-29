@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-11-29T08:11:53+00:00",
+  "workload": "data/perf_workload.json",
+  "configs": {
+    "baseline": {
+      "name": "baseline",
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": null,
+      "max_completion_tokens": 1024,
+      "compact_tool_output": false,
+      "kb_result_cache": false,
+      "response_cache": false,
+      "max_steps": 6
+    },
+    "optimized": {
+      "name": "optimized",
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low",
+      "max_completion_tokens": 1024,
+      "compact_tool_output": true,
+      "kb_result_cache": true,
+      "response_cache": true,
+      "max_steps": 6
+    }
+  },
+  "order": "interleaved per item; even index baseline first, odd index optimized first"
+}

@@ -1,0 +1,226 @@
+INFO:     Started server process [380]
+INFO:     Waiting for application startup.
+[11/29/26 13:41:53] INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:59785 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59790 - "GET /mcp HTTP/1.1" 401 Unauthorized
+                    INFO     Created new          streamable_http_manager.py:330
+                             transport with                                     
+                             session ID:                                        
+                             7a7aa3cdf6254dc4b04a                               
+                             62e0a01eba85                                       
+INFO:     127.0.0.1:59791 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59792 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59793 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59794 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:59795 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Created new          streamable_http_manager.py:330
+                             transport with                                     
+                             session ID:                                        
+                             d14e6606d2344bf8b5b2                               
+                             55fdd16758ca                                       
+INFO:     127.0.0.1:59796 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59797 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59798 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59799 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:59800 - "POST /mcp HTTP/1.1" 200 OK
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+INFO:     127.0.0.1:59802 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:41:54] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59807 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:41:56] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59808 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:41:57] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59814 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:41:58] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59817 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:41:59] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59818 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:01] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59822 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:06] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59828 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:17] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:59993 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:30] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60012 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:41] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60013 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:44] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60017 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:46] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60019 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:53] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60050 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:42:56] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60184 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:06] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60187 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:09] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60189 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:13] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60350 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:20] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60353 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:24] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60425 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:41] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60512 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:44] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60531 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:43:50] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     127.0.0.1:60551 - "POST /mcp HTTP/1.1" 200 OK
+[11/29/26 13:44:13] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session:         streamable_http.py:831
+                             d14e6606d2344bf8b5b255fdd167                       
+                             58ca                                               
+INFO:     127.0.0.1:60552 - "DELETE /mcp HTTP/1.1" 200 OK
+                    ERROR    Error in standalone SSE      streamable_http.py:775
+                             writer                                             
+                             ╭─ Traceback (most recent ─╮                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/m │                       
+                             │ cp/server/streamable_htt │                       
+                             │ p.py:765 in              │                       
+                             │ standalone_sse_writer    │                       
+                             │                          │                       
+                             │    762 │   │   │   │     │                       
+                             │    763 │   │   │   │   a │                       
+                             │    764 │   │   │   │   │ │                       
+                             │ ❱  765 │   │   │   │   │ │                       
+                             │    766 │   │   │   │   │ │                       
+                             │    767 │   │   │   │   │ │                       
+                             │    768 │   │   │   │   │ │                       
+                             │                          │                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/a │                       
+                             │ nyio/abc/_streams.py:37  │                       
+                             │ in __anext__             │                       
+                             │                          │                       
+                             │    34 │                  │                       
+                             │    35 │   async def __an │                       
+                             │    36 │   │   try:       │                       
+                             │ ❱  37 │   │   │   return │                       
+                             │    38 │   │   except End │                       
+                             │    39 │   │   │   raise  │                       
+                             │    40                    │                       
+                             │                          │                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/a │                       
+                             │ nyio/streams/memory.py:1 │                       
+                             │ 41 in receive            │                       
+                             │                          │                       
+                             │   138 │   │   │   │   re │                       
+                             │   139 │   │   │   except │                       
+                             │   140 │   │   │   │   if │                       
+                             │ ❱ 141 │   │   │   │   │  │                       
+                             │   142 │   │   │   │   el │                       
+                             │   143 │   │   │   │   │  │                       
+                             │   144                    │                       
+                             ╰──────────────────────────╯                       
+                             ClosedResourceError                                
+                    INFO     Terminating session:         streamable_http.py:831
+                             7a7aa3cdf6254dc4b04a62e0a01e                       
+                             ba85                                               
+INFO:     127.0.0.1:60553 - "DELETE /mcp HTTP/1.1" 200 OK
+                    ERROR    Error in standalone SSE      streamable_http.py:775
+                             writer                                             
+                             ╭─ Traceback (most recent ─╮                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/m │                       
+                             │ cp/server/streamable_htt │                       
+                             │ p.py:765 in              │                       
+                             │ standalone_sse_writer    │                       
+                             │                          │                       
+                             │    762 │   │   │   │     │                       
+                             │    763 │   │   │   │   a │                       
+                             │    764 │   │   │   │   │ │                       
+                             │ ❱  765 │   │   │   │   │ │                       
+                             │    766 │   │   │   │   │ │                       
+                             │    767 │   │   │   │   │ │                       
+                             │    768 │   │   │   │   │ │                       
+                             │                          │                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/a │                       
+                             │ nyio/abc/_streams.py:37  │                       
+                             │ in __anext__             │                       
+                             │                          │                       
+                             │    34 │                  │                       
+                             │    35 │   async def __an │                       
+                             │    36 │   │   try:       │                       
+                             │ ❱  37 │   │   │   return │                       
+                             │    38 │   │   except End │                       
+                             │    39 │   │   │   raise  │                       
+                             │    40                    │                       
+                             │                          │                       
+                             │ /Users/vamsi/Documents/A │                       
+                             │ I-Engineering-Training/D │                       
+                             │ ay-17/01-Code/day17-llmo │                       
+                             │ ps-helpdesk/.venv/lib/py │                       
+                             │ thon3.12/site-packages/a │                       
+                             │ nyio/streams/memory.py:1 │                       
+                             │ 41 in receive            │                       
+                             │                          │                       
+                             │   138 │   │   │   │   re │                       
+                             │   139 │   │   │   except │                       
+                             │   140 │   │   │   │   if │                       
+                             │ ❱ 141 │   │   │   │   │  │                       
+                             │   142 │   │   │   │   el │                       
+                             │   143 │   │   │   │   │  │                       
+                             │   144                    │                       
+                             ╰──────────────────────────╯                       
+                             ClosedResourceError                                
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+                    INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             shutting down                                      
+INFO:     Application shutdown complete.
+INFO:     Finished server process [380]
