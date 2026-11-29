@@ -29,7 +29,7 @@ from lab_mcp_helpdesk.server import HelpdeskServer
 from mcp.server.auth.middleware.auth_context import get_access_token
 
 from . import telemetry as tm
-from .config import INDEX_DIR, RESULTS
+from .config import RESULTS
 
 _original_search_kb = kb.search_kb
 
@@ -70,7 +70,7 @@ def install_retrieval_tracing(index_dir: Path | None = None) -> None:
     """
     if kb.pipeline.cache_info().currsize == 0 and not getattr(kb, "_day17_private_index", False):
         if index_dir is None:
-            index_dir = Path(tempfile.mkdtemp(prefix="day17-kb-index-", dir=INDEX_DIR.parent))
+            index_dir = Path(tempfile.mkdtemp(prefix="day17-kb-index-"))  # system temp: SIGTERM-ed servers leave no clutter
             atexit.register(shutil.rmtree, index_dir, True)
         kb.INDEX_DIR = Path(index_dir)
         kb._day17_private_index = True

@@ -1,0 +1,22 @@
+PASS  vendor/day15 byte-identical to Day 15 commit 8418f69 (62 files)
+PASS  live-run-1 frozen files unchanged (SHA-256)
+PASS  benchmark-2 frozen files unchanged (SHA-256)
+PASS  ruff lint clean
+PASS  pytest (offline: tracing, MCP, agent, eval checks, optimisations, dashboard)
+      -> 63 passed in 5.26s
+PASS  eval suite, CI mode (29 reference + 5 adversarial, real MCP server)
+      -> report: results/ci/eval-deterministic/report.md
+PASS  CI gate: pre-registration + CI suite + frozen live run + frozen benchmark
+      -> Result: PASS** (33/33 checks passed)
+PASS  dashboard rebuilds from saved results
+PASS  secret scan of tracked files (0 API keys, tokens, account ids)
+PASS  .env not tracked
+PASS  Day 15 project still passes its own tests (its own venv; Day 12-14 code inside)
+      -> 112 passed in 8.37s
+PASS  Day 12: no file modified since the Day 17 session started
+PASS  Day 13: no file modified since the Day 17 session started
+PASS  Day 14: no file modified since the Day 17 session started
+PASS  Day 15: no file modified since the Day 17 session started
+PASS  Day 16: no file modified since the Day 17 session started
+
+ALL CHECKS PASSED

@@ -1,0 +1,69 @@
+day17-llmops-helpdesk/
+├── constraints/
+│   └── day15-requirements.txt
+├── dashboard/   # performance dashboard builder
+│   ├── __init__.py
+│   └── build_dashboard.py
+├── data/   # eval scenarios (29) + benchmark workload (30)
+│   ├── eval_scenarios.json
+│   └── perf_workload.json
+├── docs/
+│   ├── architecture.html
+│   └── thresholds.md
+├── evals/   # eval suite: checks, runner, thresholds, CI gate
+│   ├── __init__.py
+│   ├── checks.py
+│   ├── gate.py
+│   ├── run_eval.py
+│   └── thresholds.json
+├── helpdesk_agent/   # traced agent, MCP client/server tracing, models, pricing, caches
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── ask.py
+│   ├── config.py
+│   ├── mcp_tools.py
+│   ├── models.py
+│   ├── pricing.py
+│   ├── runtime.py
+│   ├── server.py
+│   └── telemetry.py
+├── perf/   # benchmark (baseline vs optimized), analysis, percentiles
+│   ├── __init__.py
+│   ├── analyze.py
+│   ├── benchmark.py
+│   └── stats.py
+├── results/   # frozen runs, reports, dashboard
+│   ├── dashboard/  (2 files)
+│   ├── demo/  (4 files)
+│   ├── eval/
+│   │   ├── deterministic/  (5 files)
+│   │   ├── live-run-1/  (6 files)
+│   │   ├── live-run-1-phoenix-cost-check.json
+│   │   └── preregistration.json
+│   ├── perf/
+│   │   ├── benchmark-1/  (7 files)
+│   │   ├── benchmark-2/  (10 files)
+│   │   └── benchmark-2.console.log
+│   └── pilot/  (6 files)
+├── scripts/
+│   ├── final_verification.sh
+│   ├── mcp_tools_demo.py
+│   ├── project_tree.py
+│   ├── resume_benchmark.sh
+│   └── show_benchmark.py
+├── tests/   # pytest (offline)
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_agent_tracing_mcp.py
+│   ├── test_dashboard_and_analysis.py
+│   ├── test_eval_checks_and_gate.py
+│   ├── test_optimizations.py
+│   └── test_pricing_stats_telemetry.py
+├── vendor/
+│   ├── day15/  (Day 15 MCP server + agent, Day 12-14 RAG/helpdesk (byte-identical copies, 62 files))
+│   └── day15-8418f69.sha256
+├── .env.example
+├── README.md
+├── pyproject.toml
+├── requirements.in
+└── requirements.txt

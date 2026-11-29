@@ -1,0 +1,30 @@
+completed	success	Evidence: architecture, code, MCP tools, live agent run, eval suite, …	Helpdesk agent eval CI	main	push	46271801347	47s	2026-11-29T14:15:14Z
+completed	success	Fix: private per-process KB index (shared Chroma folder let another p…	Helpdesk agent eval CI	main	push	46266121089	46s	2026-11-29T13:11:14Z
+completed	failure	DEMO ONLY (do not merge): deliberate regression - MCP client stops pr…	Helpdesk agent eval CI	demo/ci-regression-lost-trace-context	push	46243433563	49s	2026-11-29T08:36:46Z
+completed	success	Optimization: reasoning_effort=low, compact search_kb output, KB-resu…	Helpdesk agent eval CI	main	push	46243421548	37s	2026-11-29T08:36:37Z
+completed	success	Eval suite in CI: 29 scenarios, pre-registered thresholds, determinis…	Helpdesk agent eval CI	main	push	46242709008	42s	2026-11-29T08:27:43Z
+
+
+✓ main Helpdesk agent eval CI · 46271801347
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Tests + evaluation suite + threshold gate (no API key) in 43s (ID 141374148163)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Tests + evaluation suite + threshold gate (no API key): .github#2
+
+
+ARTIFACTS
+eval-reports
+
+For more information about the job, try: gh run view --job=141374148163
+View this run on GitHub: https://github.com/priyankachanapati/Day-17-LLMOps-Observability-Helpdesk-Agent/actions/runs/46271801347
+**Result: PASS** (33/33 checks passed)
+| benchmark (frozen run) | frozen files unchanged | unchanged | SHA-256 match | pass |
+| benchmark (frozen run) | re-analysis reproduces summary.json | identical | identical | pass |
+| benchmark (frozen run) | correctness drop (optimized vs baseline) | 0.0 | <= 0.05 | pass |
+| benchmark (frozen run) | success-rate drop | 0.0 | <= 0.0 | pass |
+| benchmark (frozen run) | cost per task change | -43.6% | < 0 (decrease) | pass |
+| benchmark (frozen run) | p95 latency change | -1.7% | < 0 (decrease) | pass |

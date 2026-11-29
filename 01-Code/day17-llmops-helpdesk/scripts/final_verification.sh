@@ -17,7 +17,7 @@ check "ruff lint clean" .venv/bin/ruff check .
 check "pytest (offline: tracing, MCP, agent, eval checks, optimisations, dashboard)" $PY -m pytest -q -p no:cacheprovider tests; summary
 check "eval suite, CI mode (29 reference + 5 adversarial, real MCP server)" $PY -m evals.run_eval --mode deterministic --out results/ci/eval-deterministic; summary
 check "CI gate: pre-registration + CI suite + frozen live run + frozen benchmark" $PY -m evals.gate --deterministic results/ci/eval-deterministic --live results/eval/live-run-1 --benchmark results/perf/benchmark-2 --report results/ci/gate-report.json
-grep -o "Result: [A-Z]* ([0-9]*/[0-9]* checks passed)" /tmp/day17-check.log | sed 's/^/      -> /'
+grep -oE "Result: [A-Z]+[*]+ [(][0-9]+/[0-9]+ checks passed[)]" /tmp/day17-check.log | sed 's/^/      -> /'
 check "dashboard rebuilds from saved results" $PY -m dashboard.build_dashboard
 check "secret scan of tracked files (0 API keys, tokens, account ids)" bash -c "cd '$ROOT' && ! git ls-files -z | xargs -0 grep -nE 'gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|org_[A-Za-z0-9]{12,}' -- 2>/dev/null"
 check ".env not tracked" bash -c "cd '$ROOT' && ! git ls-files | grep -E '(^|/)\.env$'"

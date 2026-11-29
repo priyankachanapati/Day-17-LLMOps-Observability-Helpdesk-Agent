@@ -8,7 +8,19 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".venv", ".venv-phoenix", ".phoenix", ".chroma-index", "__pycache__", ".pytest_cache", ".ruff_cache", ".DS_Store"}
+SKIP = {
+    ".venv",
+    ".venv-phoenix",
+    ".phoenix",
+    ".chroma-index",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".DS_Store",
+    ".env",
+    "ci",
+    "ask-server.log",
+}  # git-ignored local files (secrets, CI outputs, logs) are not part of the repository
 COLLAPSE = {
     "vendor/day15": "Day 15 MCP server + agent, Day 12-14 RAG/helpdesk (byte-identical copies, 62 files)",
     "results/eval/live-run-1": None,
@@ -16,6 +28,7 @@ COLLAPSE = {
     "results/perf/benchmark-2": None,
     "results/eval/deterministic": None,
     "results/pilot": None,
+    "results/demo": None,
     "results/dashboard": None,
 }
 NOTES = {

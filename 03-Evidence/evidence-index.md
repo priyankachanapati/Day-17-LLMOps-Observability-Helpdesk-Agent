@@ -49,4 +49,6 @@ no model call. Paths are relative to `Day-17/`; code paths are relative to `01-C
 
 Capture notes: the first attempts at 05, 11 and 15 were retaken. In 05 the tab bar was visible and the command line
 was cut off; in 11, `shasum -c` was run from the wrong folder (a command error, not a hash failure); in 15 the output
-overflowed the window. Each retake shows a fresh run of the same command.
+overflowed the window. Each retake shows a fresh run of the same command. 13 was retaken because the first capture printed
+a literal `exit=0` (the capture helper expanded `$?` too early), which did not reflect the gate's real exit status; the
+retake prints its line only when the gate exits 0. 01 was retaken to leave out git-ignored local files and fit the window.

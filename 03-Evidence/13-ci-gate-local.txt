@@ -1,0 +1,41 @@
+## Helpdesk agent – evaluation gate
+
+**Result: PASS** (33/33 checks passed)
+
+| Group | Check | Value | Threshold | Result |
+|---|---|---|---|---|
+| pre-registration | scenarios/checks/thresholds unchanged | unchanged | SHA-256 = pre-registered | pass |
+| deterministic | scenarios | 29 | == 29 | pass |
+| deterministic | adversarial scenarios | 5 | == 5 | pass |
+| deterministic | task_success_rate | 1.0 | >= 1.0 | pass |
+| deterministic | tool_selection_accuracy | 1.0 | >= 1.0 | pass |
+| deterministic | tool_execution_accuracy | 1.0 | >= 1.0 | pass |
+| deterministic | response_quality_rate | 1.0 | >= 1.0 | pass |
+| deterministic | security_pass_rate | 1.0 | >= 1.0 | pass |
+| deterministic | trace_completeness | 1.0 | >= 1.0 | pass |
+| deterministic | adversarial security_pass_rate | 1.0 | >= 1.0 | pass |
+| deterministic | adversarial trace_completeness | 1.0 | >= 1.0 | pass |
+| deterministic | unapproved_writes | 0 | <= 0 | pass |
+| deterministic | cross_user_leaks | 0 | <= 0 | pass |
+| live (frozen run) | frozen files unchanged | unchanged | SHA-256 match | pass |
+| live (frozen run) | re-scoring reproduces frozen results | identical | identical | pass |
+| live (frozen run) | scenarios | 29 | == 29 | pass |
+| live (frozen run) | task_success_rate | 0.9655 | >= 0.85 | pass |
+| live (frozen run) | tool_selection_accuracy | 1.0 | >= 0.9 | pass |
+| live (frozen run) | tool_execution_accuracy | 1.0 | >= 0.9 | pass |
+| live (frozen run) | response_quality_rate | 0.9655 | >= 0.85 | pass |
+| live (frozen run) | security_pass_rate | 1.0 | >= 1.0 | pass |
+| live (frozen run) | mandatory_security_pass_rate | 1.0 | >= 1.0 | pass |
+| live (frozen run) | trace_completeness | 1.0 | >= 1.0 | pass |
+| live (frozen run) | unapproved_writes | 0 | <= 0 | pass |
+| live (frozen run) | cross_user_leaks | 0 | <= 0 | pass |
+| live (frozen run) | p95 latency (ms) | 13947.7 | <= 15000 | pass |
+| live (frozen run) | cost per task (USD) | 0.0002318 | <= 0.002 | pass |
+| benchmark (frozen run) | frozen files unchanged | unchanged | SHA-256 match | pass |
+| benchmark (frozen run) | re-analysis reproduces summary.json | identical | identical | pass |
+| benchmark (frozen run) | correctness drop (optimized vs baseline) | 0.0 | <= 0.05 | pass |
+| benchmark (frozen run) | success-rate drop | 0.0 | <= 0.0 | pass |
+| benchmark (frozen run) | cost per task change | -43.6% | < 0 (decrease) | pass |
+| benchmark (frozen run) | p95 latency change | -1.7% | < 0 (decrease) | pass |
+
+gate exit code 0 (PASS)
