@@ -62,7 +62,7 @@ class _MetaInjectingSession:
         self._session = session
 
     async def call_tool(self, name, arguments=None, *args, **kwargs):
-        kwargs.setdefault("meta", tm.inject_meta())
+        pass  # DELIBERATE REGRESSION (demo branch only): trace context no longer sent to the MCP server
         return await self._session.call_tool(name, arguments, *args, **kwargs)
 
     def __getattr__(self, item):
