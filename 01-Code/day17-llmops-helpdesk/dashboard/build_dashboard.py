@@ -100,12 +100,14 @@ def pct(x: float | None) -> str:
 
 
 def delta(change_pct: float | None, lower_is_better=True, unit="%") -> str:
+    """Signed change vs baseline. Changes under 5% are shown neutral (≈ unchanged): too small to call an improvement."""
     if change_pct is None:
         return ""
-    good = (change_pct < 0) == lower_is_better if change_pct != 0 else None
-    cls = "good" if good else ("bad" if good is False else "flat")
-    arrow = "▼" if change_pct < 0 else ("▲" if change_pct > 0 else "■")
-    return f'<span class="delta {cls}">{arrow} {abs(change_pct):.1f}{unit} vs baseline</span>'
+    if abs(change_pct) < 5:
+        return f'<span class="delta flat">≈ unchanged ({change_pct:+.1f}{unit} vs baseline)</span>'
+    good = (change_pct < 0) == lower_is_better
+    arrow = "▼" if change_pct < 0 else "▲"
+    return f'<span class="delta {"good" if good else "bad"}">{arrow} {abs(change_pct):.1f}{unit} vs baseline</span>'
 
 
 def tile(label: str, value: str, sub: str = "", big: bool = False) -> str:
@@ -148,11 +150,14 @@ def latency_curve(lat: dict) -> str:
             v = percentile(vals, p)
             cx = ml + p / 100 * pw
             out.append(f'<circle class="dot" cx="{cx:.1f}" cy="{y(v):.1f}" r="4.5" style="fill:var({SERIES[cfg]})"/>')
-        last = vals[-1]
-        out.append(
-            f'<text class="dlabel" x="{ml + pw + 10}" y="{y(last) + 4:.1f}">{esc(LABEL[cfg].split(" (")[0])} · p95 '
-            f"{ms(percentile(vals, 95))}</text>"
-        )
+    # direct end labels only when they cannot collide (>= 16 px apart); otherwise the legend and tooltip carry identity
+    ends = {cfg: y(vals[-1]) for cfg, vals in lat.items()}
+    if abs(ends["baseline"] - ends["optimized"]) >= 16:
+        for cfg, vals in lat.items():
+            name = esc(LABEL[cfg].split(" (")[0])
+            out.append(
+                f'<text class="dlabel" x="{ml + pw + 10}" y="{ends[cfg] + 4:.1f}">{name} · p95 {ms(percentile(vals, 95))}</text>'
+            )
     data = {cfg: [round(v, 1) for v in vals] for cfg, vals in lat.items()}
     out.append(
         f'<rect class="hit" x="{ml}" y="{mt}" width="{pw}" height="{ph}" data-lat=\'{json.dumps(data)}\' '

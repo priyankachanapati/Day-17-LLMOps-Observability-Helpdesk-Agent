@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-11-29T13:17:16+00:00",
+  "source": "Phoenix GraphQL costSummary (Phoenix's own model price table, groq/openai/gpt-oss-120b) vs llm.cost.total from helpdesk_agent/pricing.py",
+  "llm_spans": 53,
+  "phoenix_spans_found": 53,
+  "missing_in_phoenix": [],
+  "phoenix_cost_usd": 0.00672225,
+  "our_cost_usd": 0.00672225,
+  "max_abs_diff_per_span": 2.710505431213761e-20
+}

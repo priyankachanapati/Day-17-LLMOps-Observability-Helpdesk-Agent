@@ -33,4 +33,5 @@ filterwarnings = ["ignore::DeprecationWarning"]
 "perf/analyze.py" = ["E501"]
 "perf/benchmark.py" = ["E501"]
 "evals/run_eval.py" = ["E501"]
+"scripts/show_benchmark.py" = ["E501"]
 "dashboard/build_dashboard.py" = ["E501"]  # embedded HTML/CSS/JS template

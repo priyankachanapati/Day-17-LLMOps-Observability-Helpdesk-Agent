@@ -1,0 +1,2 @@
+{"utc": "2026-11-29T14:14:09.074+00:00", "tool": "search_kb", "user": "jsmith", "client": "agent-jsmith", "query": "expense claim approval above USD 1,000 who approves", "status": "ok", "executed": true, "chunks": ["HR-003-CH02", "HR-003-CH01", "HR-003-CH03", "HR-003-CH04"], "ms": 764.1}
+{"utc": "2026-11-29T14:14:10.157+00:00", "tool": "search_kb", "user": "jsmith", "client": "agent-jsmith", "query": "install software not in Software Centre policy", "status": "ok", "executed": true, "chunks": ["IT-002-CH02", "IT-002-CH01"], "ms": 41.7}

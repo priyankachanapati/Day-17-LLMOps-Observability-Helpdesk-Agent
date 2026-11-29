@@ -1,0 +1,107 @@
+{
+  "config": {
+    "name": "optimized",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "compact_tool_output": true,
+    "kb_result_cache": true,
+    "response_cache": true,
+    "max_steps": 6
+  },
+  "records": [
+    {
+      "request_id": "ask-1",
+      "trace_id": "56e1a92ead5face04b0d4e99d6821a92",
+      "root_span_id": "6e6247078cbaf122",
+      "config": "optimized",
+      "user": "jsmith",
+      "request": "Who has to approve an expense claim above USD 1,000?",
+      "response_cache_hit": false,
+      "answer": "Expense claims over\u202fUSD\u202f1,000 must be approved by **both the employee\u2019s line manager and the department head**.",
+      "outcome": "answered",
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": "{\"query\":\"expense claim approval above USD 1,000 who approves\"}",
+          "status": "ok"
+        }
+      ],
+      "steps": 2,
+      "corrected": false,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 1915,
+        "completion_tokens": 74,
+        "total_tokens": 1989,
+        "cached_tokens": 512,
+        "reasoning_tokens": 6,
+        "cost_usd": 0.00029325,
+        "llm_ms": 1346.0
+      },
+      "latency_ms": 2242.2,
+      "status": "success"
+    },
+    {
+      "request_id": "ask-2",
+      "trace_id": "32bde33bcfc1a2df9cdd7d1483ae1c1a",
+      "root_span_id": "615b6025a20c82fc",
+      "config": "optimized",
+      "user": "jsmith",
+      "request": "Can I install software that is not in the Software Centre?",
+      "response_cache_hit": false,
+      "answer": "You may only install software that is available in the Brightlake Software\u202fCentre.  \nIf you need a program that isn\u2019t listed, you must first obtain approval from IT by opening a ticket in TechDesk. Let me know if you\u2019d like me to create that request for you.",
+      "outcome": "answered",
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": "{\"query\":\"install software not in Software Centre policy\"}",
+          "status": "ok"
+        }
+      ],
+      "steps": 2,
+      "corrected": false,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 1611,
+        "completion_tokens": 147,
+        "total_tokens": 1758,
+        "cached_tokens": 0,
+        "reasoning_tokens": 47,
+        "cost_usd": 0.00032985,
+        "llm_ms": 1169.2
+      },
+      "latency_ms": 1226.9,
+      "status": "success"
+    },
+    {
+      "request_id": "ask-3",
+      "trace_id": "aa9553a5951505f0284976f2a1003002",
+      "root_span_id": "f305cbae8942676e",
+      "config": "optimized",
+      "user": "jsmith",
+      "request": "Who has to approve an expense claim above USD 1,000?",
+      "response_cache_hit": true,
+      "answer": "Expense claims over\u202fUSD\u202f1,000 must be approved by **both the employee\u2019s line manager and the department head**.",
+      "outcome": "answered",
+      "tool_calls": [],
+      "steps": 0,
+      "corrected": false,
+      "cache_source_trace_id": "56e1a92ead5face04b0d4e99d6821a92",
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "llm_ms": 0.0
+      },
+      "latency_ms": 0.3,
+      "status": "success"
+    }
+  ]
+}

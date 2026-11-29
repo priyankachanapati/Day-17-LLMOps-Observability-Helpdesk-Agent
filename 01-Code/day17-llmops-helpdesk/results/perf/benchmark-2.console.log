@@ -1,0 +1,97 @@
+W01 baseline: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T08:26:00Z attempt 1
+W01    baseline     2184 ms  tokens  2237  $0.000324  cache=miss correct=True success
+W01 optimized: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T08:41:04Z attempt 2
+resuming: 1 records already saved; the response cache is rebuilt from them
+W01    optimized    2089 ms  tokens  1930  $0.000284  cache=miss correct=True success
+W02 optimized: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T13:12:53Z attempt 1
+resuming: 2 records already saved; the response cache is rebuilt from them
+W02    optimized    1946 ms  tokens  1928  $0.000320  cache=miss correct=True success
+W02    baseline     1233 ms  tokens  2223  $0.000404  cache=miss correct=True success
+   pacing: 4216 tokens left this minute, waiting 28.9s (not part of any measurement)
+W03    baseline     1397 ms  tokens  2200  $0.000391  cache=miss correct=True success
+W03    optimized    1352 ms  tokens  1950  $0.000335  cache=miss correct=True success
+   pacing: 4097 tokens left this minute, waiting 29.8s (not part of any measurement)
+W04    optimized    1150 ms  tokens  1905  $0.000282  cache=miss correct=True success
+W04    baseline     1280 ms  tokens  2349  $0.000378  cache=miss correct=True success
+W17    baseline     1071 ms  tokens  1408  $0.000219  cache=miss correct=True success
+   pacing: 3702 tokens left this minute, waiting 32.7s (not part of any measurement)
+W17    optimized     924 ms  tokens  1394  $0.000210  cache=miss correct=True success
+W05    optimized    1187 ms  tokens  2004  $0.000340  cache=miss correct=True success
+W05    baseline     1169 ms  tokens  2237  $0.000348  cache=miss correct=True success
+   pacing: 3703 tokens left this minute, waiting 32.7s (not part of any measurement)
+W01r1  baseline     1531 ms  tokens  2237  $0.000401  cache=miss correct=True success
+W01r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W06    optimized    1326 ms  tokens  1895  $0.000285  cache=miss correct=True success
+W06    baseline     1225 ms  tokens  2087  $0.000364  cache=miss correct=True success
+   pacing: 2731 tokens left this minute, waiting 40.0s (not part of any measurement)
+W07    baseline     1445 ms  tokens  2228  $0.000383  cache=miss correct=True success
+W07    optimized    1399 ms  tokens  1971  $0.000324  cache=miss correct=True success
+   pacing: 4045 tokens left this minute, waiting 30.2s (not part of any measurement)
+W04r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W04r1  baseline     1571 ms  tokens  2345  $0.000377  cache=miss correct=True success
+W08    baseline     1171 ms  tokens  2198  $0.000334  cache=miss correct=True success
+W08    optimized    1056 ms  tokens  1953  $0.000280  cache=miss correct=True success
+   pacing: 3423 tokens left this minute, waiting 34.8s (not part of any measurement)
+W09    optimized    1349 ms  tokens  2076  $0.000274  cache=miss correct=True success
+W09    baseline     1425 ms  tokens  2339  $0.000376  cache=miss correct=True success
+W18    baseline      862 ms  tokens  1431  $0.000233  cache=miss correct=True success
+W18    optimized    1094 ms  tokens  1391  $0.000248  cache=miss correct=True success
+   pacing: 3319 tokens left this minute, waiting 35.6s (not part of any measurement)
+W08r1  optimized       1 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W08r1  baseline     1377 ms  tokens  2198  $0.000296  cache=miss correct=True success
+W10 baseline: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T13:32:49Z attempt 2
+resuming: 28 records already saved; the response cache is rebuilt from them
+W10    baseline     2845 ms  tokens  2305  $0.000335  cache=miss correct=True success
+W10 optimized: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T13:47:55Z attempt 3
+resuming: 29 records already saved; the response cache is rebuilt from them
+W10    optimized    2778 ms  tokens  2044  $0.000312  cache=miss correct=True success
+W11 optimized: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T14:03:00Z attempt 4
+resuming: 30 records already saved; the response cache is rebuilt from them
+W11    optimized    2286 ms  tokens  2140  $0.000378  cache=miss correct=True success
+W11 baseline: daily quota - stopping; rerun with --resume later
+=== 2026-11-29T14:06:49Z attempt 1
+resuming: 31 records already saved; the response cache is rebuilt from them
+W11    baseline     2280 ms  tokens  2402  $0.000438  cache=miss correct=True success
+W09r1  baseline     1251 ms  tokens  2339  $0.000415  cache=miss correct=True success
+   pacing: 3154 tokens left this minute, waiting 36.8s (not part of any measurement)
+W09r1  optimized       1 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W12    optimized    1110 ms  tokens  2083  $0.000346  cache=miss correct=True success
+W12    baseline     1155 ms  tokens  2364  $0.000419  cache=miss correct=True success
+   pacing: 3762 tokens left this minute, waiting 32.3s (not part of any measurement)
+W02r1  baseline     1750 ms  tokens  2224  $0.000366  cache=miss correct=True success
+W02r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W13    optimized    1180 ms  tokens  2066  $0.000361  cache=miss correct=True success
+   pacing: 4192 tokens left this minute, waiting 29.1s (not part of any measurement)
+W13    baseline     1439 ms  tokens  2316  $0.000415  cache=miss correct=True success
+W19    baseline      886 ms  tokens  1405  $0.000179  cache=miss correct=True success
+W19    optimized     954 ms  tokens  1366  $0.000193  cache=miss correct=True success
+   pacing: 4255 tokens left this minute, waiting 28.6s (not part of any measurement)
+W14    optimized    1405 ms  tokens  2011  $0.000348  cache=miss correct=True success
+W14    baseline     1610 ms  tokens  2306  $0.000429  cache=miss correct=True success
+   pacing: 4001 tokens left this minute, waiting 30.5s (not part of any measurement)
+W12r1  baseline     1453 ms  tokens  2356  $0.000375  cache=miss correct=True success
+W12r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W15    optimized     908 ms  tokens  1917  $0.000288  cache=miss correct=True success
+W15    baseline     1046 ms  tokens  2124  $0.000333  cache=miss correct=True success
+   pacing: 3420 tokens left this minute, waiting 34.8s (not part of any measurement)
+W16    baseline     1305 ms  tokens  2281  $0.000348  cache=miss correct=True success
+W16    optimized    1107 ms  tokens  2039  $0.000298  cache=miss correct=True success
+W06r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W06r1  baseline     1234 ms  tokens  2087  $0.000288  cache=miss correct=True success
+   pacing: 3461 tokens left this minute, waiting 34.5s (not part of any measurement)
+W20    baseline     1237 ms  tokens  1408  $0.000219  cache=miss correct=True success
+W20    optimized     821 ms  tokens  1394  $0.000210  cache=miss correct=True success
+W16r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W16r1  baseline     1352 ms  tokens  2313  $0.000367  cache=miss correct=True success
+   pacing: 4191 tokens left this minute, waiting 29.1s (not part of any measurement)
+W10r1  baseline     1231 ms  tokens  2305  $0.000373  cache=miss correct=True success
+W10r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W14r1  optimized       0 ms  tokens     0  $0.000000  cache=HIT  correct=True success
+W14r1  baseline     1669 ms  tokens  2316  $0.000358  cache=miss correct=True success
+=== complete

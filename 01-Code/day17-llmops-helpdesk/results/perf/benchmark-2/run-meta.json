@@ -1,0 +1,58 @@
+{
+  "started_utc": "2026-11-29T08:15:57+00:00",
+  "workload": "data/perf_workload.json",
+  "configs": {
+    "baseline": {
+      "name": "baseline",
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": null,
+      "max_completion_tokens": 1024,
+      "compact_tool_output": false,
+      "kb_result_cache": false,
+      "response_cache": false,
+      "max_steps": 6
+    },
+    "optimized": {
+      "name": "optimized",
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low",
+      "max_completion_tokens": 1024,
+      "compact_tool_output": true,
+      "kb_result_cache": true,
+      "response_cache": true,
+      "max_steps": 6
+    }
+  },
+  "order": "interleaved per item; even index baseline first, odd index optimized first",
+  "resumes": [
+    {
+      "utc": "2026-11-29T08:41:04+00:00",
+      "records_before": 1
+    },
+    {
+      "utc": "2026-11-29T13:12:54+00:00",
+      "records_before": 2
+    },
+    {
+      "utc": "2026-11-29T13:32:50+00:00",
+      "records_before": 28
+    },
+    {
+      "utc": "2026-11-29T13:47:55+00:00",
+      "records_before": 29
+    },
+    {
+      "utc": "2026-11-29T14:03:01+00:00",
+      "records_before": 30
+    },
+    {
+      "utc": "2026-11-29T14:06:49+00:00",
+      "records_before": 31
+    }
+  ],
+  "api_key_change": {
+    "utc": "2026-11-29T14:06:49+00:00",
+    "records_before": 31,
+    "reason": "daily free-tier quota of the first Groq account exhausted; the learner provided a key from another Groq account (stored in this project's .env, never printed or committed). Same model, prompts, parameters, pacing and code."
+  }
+}
