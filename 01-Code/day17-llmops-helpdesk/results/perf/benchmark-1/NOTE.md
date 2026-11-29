@@ -17,3 +17,11 @@ the official measurement is `results/perf/benchmark-2/`.
 
 Privacy: the Groq organisation id that appeared in the 429 error text inside `spans.jsonl` was replaced by
 `org_<redacted>` (2026-11-29). No other content was changed.
+
+Second problem found afterwards (2026-11-29): 10 `search_kb` calls in this run failed on the server with
+`Collection [...] does not exist` (the client labelled them `invalid_arguments`; see `server-spans.jsonl`). While the
+benchmark's MCP server was running, tests run in parallel rebuilt the shared Chroma index folder, and the Day 12 vector
+store deletes and recreates its collection on rebuild. This caused the wrong answers to W05, W01r1 (baseline) and W06
+(optimized) here. Fixed: every process now builds a private index in a temporary folder
+(`helpdesk_agent/server.py: install_retrieval_tracing`, regression test
+`test_each_process_uses_a_private_kb_index`). `live-run-1`, the pilot and `benchmark-2` contain no such error.

@@ -148,3 +148,17 @@ async def test_server_faults_are_reported_not_hidden(tmp_path, collector):
     )
     server = next(s for s in spans_of(collector, rec) if s["name"].startswith("mcp.server"))
     assert server["status"] == "ERROR" and rec["tool_calls"][0]["status"] != "ok"
+
+
+def test_each_process_uses_a_private_kb_index():
+    """Regression (benchmark-1): a shared index folder let another process delete the server's Chroma collection."""
+    import os
+
+    from lab_mcp_helpdesk import kb
+
+    from helpdesk_agent.config import INDEX_DIR
+    from helpdesk_agent.server import install_retrieval_tracing
+
+    install_retrieval_tracing()
+    assert kb._day17_private_index and kb.INDEX_DIR != INDEX_DIR and kb.INDEX_DIR.name.startswith("day17-kb-index-")
+    assert os.path.isdir(kb.INDEX_DIR) or kb.pipeline.cache_info().currsize == 0

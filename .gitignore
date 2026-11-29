@@ -10,6 +10,7 @@
 *.pyc
 # local index / observability store (rebuilt locally; Phoenix data stays on this machine)
 **/.chroma-index/
+**/day17-kb-index-*/
 **/.phoenix/
 # CI outputs are regenerated on every run
 01-Code/day17-llmops-helpdesk/results/ci/

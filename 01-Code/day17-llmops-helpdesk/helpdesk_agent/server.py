@@ -15,8 +15,11 @@ Tokens are never put in spans (the AccessToken holds "<redacted>"); only the pri
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import os
+import shutil
+import tempfile
 import time
 from pathlib import Path
 
@@ -57,10 +60,20 @@ def traced_search_kb(query: str) -> dict:
         return out
 
 
-def install_retrieval_tracing(index_dir: Path = INDEX_DIR) -> None:
-    """Point the Day 15 KB at the Day 17 index folder and wrap its search in a RETRIEVER span (idempotent)."""
-    if kb.pipeline.cache_info().currsize == 0:
+def install_retrieval_tracing(index_dir: Path | None = None) -> None:
+    """Give the Day 15 KB a PRIVATE index folder for this process and wrap its search in a RETRIEVER span (idempotent).
+
+    Each process builds its own Chroma index (from the same 6 policies, deterministic, ~1 s) in a temporary folder that
+    is removed at exit. A shared folder is unsafe: the Day 12 vector store deletes and recreates its collection when it
+    (re)builds, which invalidated the collection of an MCP server running in another process ("Collection ... does not
+    exist") - found in the aborted benchmark-1 while tests ran in parallel.
+    """
+    if kb.pipeline.cache_info().currsize == 0 and not getattr(kb, "_day17_private_index", False):
+        if index_dir is None:
+            index_dir = Path(tempfile.mkdtemp(prefix="day17-kb-index-", dir=INDEX_DIR.parent))
+            atexit.register(shutil.rmtree, index_dir, True)
         kb.INDEX_DIR = Path(index_dir)
+        kb._day17_private_index = True
     kb.search_kb = traced_search_kb
 
 

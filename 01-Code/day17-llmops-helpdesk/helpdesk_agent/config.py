@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS = PROJECT_ROOT / "results"
-INDEX_DIR = PROJECT_ROOT / ".chroma-index"  # local, git-ignored; rebuilt from the vendored policies when missing
+INDEX_DIR = PROJECT_ROOT / ".chroma-index"  # legacy shared folder; servers now use private per-process folders
 DATA = PROJECT_ROOT / "data"
 
 

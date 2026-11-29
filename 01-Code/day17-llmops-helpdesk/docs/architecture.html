@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Day 17 helpdesk agent – architecture</title>
+<style>
+body{margin:0;background:#ffffff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#191919}
+#d{display:inline-block;padding:18px 22px}
+h1{font-size:17px;margin:0 0 2px;font-weight:600}p{margin:0 0 10px;color:#666;font-size:12px}
+.box{fill:#ffffff;stroke:#c2c2c2;stroke-width:1.2}.proc{fill:#f6f9fe;stroke:#84b9f3;stroke-width:1.2}
+.store{fill:#f9f9f9;stroke:#c2c2c2;stroke-width:1.2}.zone{fill:none;stroke:#c2c2c2;stroke-width:1;stroke-dasharray:0}
+.t{font-size:13px;font-weight:600;fill:#191919}.s{font-size:11px;fill:#555}.k{font-size:10.5px;fill:#1757ac;font-family:ui-monospace,Menlo,monospace}
+.zl{font-size:11px;fill:#666;font-weight:600;letter-spacing:.3px}
+.a{stroke:#555;stroke-width:1.4;fill:none;marker-end:url(#ar)}.o{stroke:#257de0;stroke-width:1.3;fill:none;marker-end:url(#ab);stroke-dasharray:5 4}
+.al{font-size:10.5px;fill:#333}.ol{font-size:10.5px;fill:#1757ac}
+</style></head><body><div id="d">
+<h1>Helpdesk agent with MCP tools, tracing, eval gate and optimisations</h1>
+<p>Solid arrows: request path. Dashed blue: telemetry (OpenTelemetry spans). One user request = one trace across both processes.</p>
+<svg width="1180" height="560" viewBox="0 0 1180 560">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#257de0"/></marker></defs>
+<!-- zones -->
+<rect class="zone" x="150" y="40" width="420" height="350" rx="10"/><text class="zl" x="164" y="380">AGENT PROCESS (service helpdesk-agent)</text>
+<rect class="zone" x="640" y="40" width="300" height="350" rx="10"/><text class="zl" x="654" y="380">MCP SERVER PROCESS (helpdesk-mcp-server)</text>
+<!-- user -->
+<rect class="box" x="10" y="150" width="115" height="60" rx="8"/><text class="t" x="24" y="176">User</text><text class="s" x="24" y="194">helpdesk request</text>
+<!-- agent -->
+<rect class="proc" x="170" y="50" width="380" height="96" rx="8"/><text class="t" x="184" y="74">Helpdesk agent (Day 15 MemoryAgent loop)</text>
+<text class="s" x="184" y="92">Day 14 rules · false-success guard · max 6 steps</text>
+<text class="s" x="184" y="108">response cache (KB-only answers, key = question+user+model+tools)</text>
+<text class="k" x="184" y="128">span helpdesk.request · AGENT (root)</text>
+<!-- llm -->
+<rect class="box" x="170" y="170" width="180" height="96" rx="8"/><text class="t" x="184" y="194">Traced model client</text>
+<text class="s" x="184" y="212">tokens · cost · latency</text><text class="s" x="184" y="228">rate-limit headers</text>
+<text class="k" x="184" y="250">span llm.chat · LLM</text>
+<!-- mcp client -->
+<rect class="box" x="370" y="170" width="180" height="96" rx="8"/><text class="t" x="384" y="194">Traced MCP client</text>
+<text class="s" x="384" y="212">KB-result cache</text><text class="s" x="384" y="228">compact search_kb output</text>
+<text class="k" x="384" y="250">span mcp.client · TOOL</text>
+<!-- groq -->
+<rect class="store" x="170" y="300" width="180" height="70" rx="8"/><text class="t" x="184" y="324">Groq API</text>
+<text class="s" x="184" y="342">openai/gpt-oss-120b, temp 0</text><text class="s" x="184" y="358">optimized: reasoning_effort=low</text>
+<!-- server -->
+<rect class="proc" x="660" y="50" width="260" height="110" rx="8"/><text class="t" x="674" y="74">Helpdesk MCP server (FastMCP)</text>
+<text class="s" x="674" y="92">bearer tokens · scopes per token</text><text class="s" x="674" y="108">ownership · validation · human approval</text>
+<text class="s" x="674" y="124">(Day 15 code, unchanged)</text><text class="k" x="674" y="146">span mcp.server · TOOL</text>
+<rect class="box" x="660" y="190" width="260" height="76" rx="8"/><text class="t" x="674" y="214">search_kb → Day 13 hybrid RAG</text>
+<text class="s" x="674" y="232">dense MiniLM + BM25, RRF, gate 0.25</text><text class="k" x="674" y="252">span retrieval · RETRIEVER</text>
+<rect class="store" x="660" y="290" width="260" height="76" rx="8"/><text class="t" x="674" y="314">Mock ticket backend</text>
+<text class="s" x="674" y="332">get_ticket (own tickets only)</text><text class="s" x="674" y="348">create_ticket (after approval)</text>
+<!-- phoenix + files -->
+<rect class="store" x="990" y="50" width="180" height="96" rx="8"/><text class="t" x="1004" y="74">Arize Phoenix</text>
+<text class="s" x="1004" y="92">localhost:6006 (UI)</text><text class="s" x="1004" y="108">OTLP gRPC :4317</text><text class="s" x="1004" y="124">trace tree, tokens, cost</text>
+<rect class="store" x="150" y="430" width="420" height="110" rx="8"/><text class="t" x="164" y="454">Saved runs (JSONL spans + records, SHA-256 frozen)</text>
+<text class="s" x="164" y="474">eval: 29 scenarios · deterministic + adversarial (CI) · live run 1</text>
+<text class="s" x="164" y="492">benchmark: baseline vs optimized, 30 requests each</text>
+<text class="s" x="164" y="510">→ checks.py → gate.py (thresholds.json) → GitHub Actions</text>
+<text class="s" x="164" y="528">→ build_dashboard.py → performance dashboard</text>
+<rect class="store" x="640" y="430" width="300" height="110" rx="8"/><text class="t" x="654" y="454">GitHub Actions: eval-ci.yml</text>
+<text class="s" x="654" y="474">ruff · eval suite (no key) · pytest</text><text class="s" x="654" y="492">gate: pre-registration, CI suite,</text>
+<text class="s" x="654" y="510">frozen live run, frozen benchmark</text><text class="s" x="654" y="528">→ fails the job on any threshold</text>
+<!-- arrows -->
+<path class="a" d="M125,175 L168,110"/><text class="al" x="128" y="138">ask()</text>
+<path class="a" d="M260,146 L260,168"/><path class="a" d="M460,146 L460,168"/>
+<path class="a" d="M260,266 L260,298"/><text class="al" x="268" y="286">chat + tools</text>
+<path class="a" d="M550,215 L658,110"/><text class="al" x="372" y="288">tools/call over HTTP + bearer token,</text><text class="al" x="372" y="302">trace context in _meta.traceparent →</text>
+<path class="a" d="M790,160 L790,188"/><path class="a" d="M920,105 C960,200 960,300 922,328"/>
+<path class="o" d="M550,70 C760,0 900,10 988,80"/><text class="ol" x="992" y="166">OTLP spans from both processes</text>
+<path class="o" d="M920,80 L988,90"/>
+<path class="o" d="M360,146 L360,428"/><text class="ol" x="366" y="420">JSONL spans</text>
+<path class="a" d="M570,485 L638,485"/>
+</svg></div></body></html>
