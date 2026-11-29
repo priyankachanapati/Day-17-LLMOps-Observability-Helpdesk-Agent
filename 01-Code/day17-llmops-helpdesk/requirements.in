@@ -1,0 +1,24 @@
+# Direct dependencies of the Day 17 project (AI09: LLMOps - observability, cost & latency; Mini-Project 2).
+# Lock:  uv pip compile requirements.in -c constraints/day15-requirements.txt -o requirements.txt
+# Every package keeps its Day 15 version (constraints file = the exact Day 15 lock).
+
+# --- Reused Day 12-15 code (same pins as Day 15) ---
+chromadb==1.5.9          # vector DB + local ONNX all-MiniLM-L6-v2 embeddings (Day 12/13 retriever behind search_kb)
+groq==1.7.0              # Groq LLM client (openai/gpt-oss-120b)
+python-dotenv==1.2.4
+rank-bm25                # Day 13 BM25 for hybrid retrieval
+pydantic                 # Day 14 typed tool schemas
+mcp<2                    # Day 15 FastMCP helpdesk server + MCP client
+tiktoken                 # Day 15 short-term memory token counting
+langgraph                # imported by Day 15 phase2 package (unchanged copy)
+langchain-core
+langchain-groq
+
+# --- Day 17: observability (OpenTelemetry, exported over OTLP to a local Arize Phoenix) ---
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
+
+# --- Development / testing ---
+pytest==9.2.0
+ruff==0.17.6

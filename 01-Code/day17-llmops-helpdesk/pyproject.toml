@@ -1,0 +1,36 @@
+[project]
+name = "day17-llmops-helpdesk"
+version = "0.1.0"
+description = "Day 17 (AI09 LLMOps) Mini-Project 2: tool-using helpdesk agent (MCP) with OpenTelemetry tracing, an eval suite in CI, cost and latency optimisation and a performance dashboard"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+# vendor/ holds byte-identical copies of Day 15 (verified against vendor/day15-8418f69.sha256) and is never edited or linted.
+extend-exclude = ["vendor", ".venv-phoenix", ".phoenix"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["helpdesk_agent", "evals", "perf", "dashboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# vendor/day15 provides lab_mcp_helpdesk, phase2_memory, common; its vendor/rag and vendor/helpdesk provide the
+# Day 12 `src`, Day 13 `rag_v2` and Day 14 `lab_it_helpdesk` packages (all unchanged copies).
+pythonpath = ["vendor/day15", "vendor/day15/vendor/rag", "vendor/day15/vendor/helpdesk", "."]
+markers = ["live: calls the real Groq API (deselected by default)"]
+addopts = "-m 'not live'"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff.lint.per-file-ignores]
+# evals/checks.py is pre-registered by SHA-256 (results/eval/preregistration.json) and is not reformatted after the
+# official run; its three long lines are regex/expression lines.
+"evals/checks.py" = ["E501"]
+# Markdown-table / progress-line f-strings in the report writers read better unwrapped.
+"perf/analyze.py" = ["E501"]
+"perf/benchmark.py" = ["E501"]
+"evals/run_eval.py" = ["E501"]
+"dashboard/build_dashboard.py" = ["E501"]  # embedded HTML/CSS/JS template

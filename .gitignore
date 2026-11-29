@@ -1,0 +1,17 @@
+.DS_Store
+**/.venv/
+**/.venv-phoenix/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.pyc
+# local index / observability store (rebuilt locally; Phoenix data stays on this machine)
+**/.chroma-index/
+**/.phoenix/
+# CI outputs are regenerated on every run
+01-Code/day17-llmops-helpdesk/results/ci/
+# scratch outputs of the ask CLI
+01-Code/day17-llmops-helpdesk/results/demo/ask-server.log
