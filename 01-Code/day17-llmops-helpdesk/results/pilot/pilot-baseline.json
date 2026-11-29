@@ -1,0 +1,47 @@
+{
+  "config": {
+    "name": "baseline",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": null,
+    "max_completion_tokens": 1024,
+    "compact_tool_output": false,
+    "kb_result_cache": false,
+    "response_cache": false,
+    "max_steps": 6
+  },
+  "records": [
+    {
+      "request_id": "ask-1",
+      "trace_id": "d8864de5849cf93d482e32195d3816fa",
+      "root_span_id": "d6286976fb531a7d",
+      "config": "baseline",
+      "user": "jsmith",
+      "request": "How many days of annual leave do I get per year?",
+      "response_cache_hit": false,
+      "answer": "Full\u2011time employees at Brightlake Systems receive **20 days of paid annual leave per calendar year** (accruing at 1.67 days per completed month).",
+      "outcome": "answered",
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": "{\"query\":\"annual leave days per year policy Brightlake Systems\"}",
+          "status": "ok"
+        }
+      ],
+      "steps": 2,
+      "corrected": false,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2090,
+        "completion_tokens": 157,
+        "total_tokens": 2247,
+        "cached_tokens": 0,
+        "reasoning_tokens": 78,
+        "cost_usd": 0.0004077,
+        "llm_ms": 1564.1
+      },
+      "latency_ms": 2458.0,
+      "status": "success"
+    }
+  ]
+}

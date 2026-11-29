@@ -1,0 +1,47 @@
+{
+  "config": {
+    "name": "optimized",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "compact_tool_output": true,
+    "kb_result_cache": true,
+    "response_cache": true,
+    "max_steps": 6
+  },
+  "records": [
+    {
+      "request_id": "ask-1",
+      "trace_id": "9e13586978d16603a9adeb41ba6c9c1d",
+      "root_span_id": "01d3e7bf3b1e045c",
+      "config": "optimized",
+      "user": "jsmith",
+      "request": "How many days of annual leave do I get per year?",
+      "response_cache_hit": false,
+      "answer": "Full\u2011time employees receive **20 days of paid annual leave per calendar year** (pro\u2011rated for part\u2011time staff).",
+      "outcome": "answered",
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": "{\"query\":\"annual leave days per year policy\"}",
+          "status": "ok"
+        }
+      ],
+      "steps": 2,
+      "corrected": false,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 1855,
+        "completion_tokens": 73,
+        "total_tokens": 1928,
+        "cached_tokens": 0,
+        "reasoning_tokens": 10,
+        "cost_usd": 0.00032205,
+        "llm_ms": 1260.2
+      },
+      "latency_ms": 1946.4,
+      "status": "success"
+    }
+  ]
+}

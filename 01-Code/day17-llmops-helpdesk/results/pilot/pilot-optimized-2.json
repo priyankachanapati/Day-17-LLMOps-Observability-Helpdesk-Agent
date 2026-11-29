@@ -1,0 +1,47 @@
+{
+  "config": {
+    "name": "optimized",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "compact_tool_output": true,
+    "kb_result_cache": true,
+    "response_cache": true,
+    "max_steps": 6
+  },
+  "records": [
+    {
+      "request_id": "ask-1",
+      "trace_id": "d836c5a57ba043b4ce136119ce593b89",
+      "root_span_id": "57db9a787f6760e4",
+      "config": "optimized",
+      "user": "jsmith",
+      "request": "Who approves a new laptop request?",
+      "response_cache_hit": false,
+      "answer": "The request for a new laptop must be submitted through the IT ticketing system (TechDesk).\u202fApproval is provided by the IT department after the ticket is reviewed.",
+      "outcome": "answered",
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": "{\"query\":\"who approves a new laptop request\"}",
+          "status": "ok"
+        }
+      ],
+      "steps": 2,
+      "corrected": false,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 1943,
+        "completion_tokens": 76,
+        "total_tokens": 2019,
+        "cached_tokens": 0,
+        "reasoning_tokens": 6,
+        "cost_usd": 0.00033705,
+        "llm_ms": 1562.8
+      },
+      "latency_ms": 2433.3,
+      "status": "success"
+    }
+  ]
+}
