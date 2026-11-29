@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-11-29T08:08:09+00:00",
+  "live_run_1_started_utc": "2026-11-29T08:08:02+00:00",
+  "note": "Scenarios, checks and thresholds were written and the deterministic suite run before the live run. This hash record was meant to be written immediately before live-run-1 but the first attempt failed (system python 3.9); it was written seconds after the run started. The files were not changed in between; the CI gate checks that the committed files still have these hashes.",
+  "sha256": {
+    "data/eval_scenarios.json": "5f28a3bd17e26091b2abcd54d79bba00fa7833109d85fbf2ca2a74a87823f8c5",
+    "evals/thresholds.json": "672320266b1afd1eb2a0a64fb0bb34117f369c334948403f29a23d77ac158140",
+    "evals/checks.py": "c81a36304c3ef489ad8661c39307ef8b72feaf2ee257838a9c18f99ca440cc57"
+  }
+}

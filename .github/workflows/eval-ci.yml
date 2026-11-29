@@ -1,0 +1,54 @@
+name: Helpdesk agent eval CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval-gate:
+    name: Tests + evaluation suite + threshold gate (no API key)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 01-Code/day17-llmops-helpdesk
+    env:
+      # vendored Day 15 code (unchanged copies) on the import path, as the local .pth file does
+      PYTHONPATH: vendor/day15:vendor/day15/vendor/rag:vendor/day15/vendor/helpdesk:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pinned dependencies (118 packages, Day 15 lock)
+        run: uv pip install --system -r requirements.txt
+      - name: Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: chroma-onnx-all-minilm-l6-v2
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Evaluation suite - 29 scenarios with reference trajectories + 5 adversarial runs (real MCP server, scripted model)
+        run: python -m evals.run_eval --mode deterministic --out results/ci/eval-deterministic
+      - name: Unit, integration, MCP and tracing tests (pytest)
+        if: success() || failure()
+        run: python -m pytest -q --junitxml=results/ci/junit.xml
+      - name: Threshold gate (pre-registration, CI suite, frozen live eval, frozen benchmark)
+        if: success() || failure()   # always report every threshold, even when an earlier step failed
+        run: |
+          ARGS="--deterministic results/ci/eval-deterministic --live results/eval/live-run-1"
+          if [ -f results/perf/benchmark-2/frozen.sha256 ]; then ARGS="$ARGS --benchmark results/perf/benchmark-2"; fi
+          python -m evals.gate $ARGS --report results/ci/gate-report.json
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: |
+            01-Code/day17-llmops-helpdesk/results/ci/

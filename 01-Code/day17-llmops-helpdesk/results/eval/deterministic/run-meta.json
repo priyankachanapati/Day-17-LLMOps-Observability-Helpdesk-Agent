@@ -1,0 +1,16 @@
+{
+  "mode": "deterministic",
+  "config": {
+    "name": "optimized",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "compact_tool_output": true,
+    "kb_result_cache": true,
+    "response_cache": true,
+    "max_steps": 6
+  },
+  "model": "scripted (reference/adversarial trajectories)",
+  "started_utc": "2026-11-29T08:06:37+00:00",
+  "scenarios_file": "data/eval_scenarios.json"
+}
