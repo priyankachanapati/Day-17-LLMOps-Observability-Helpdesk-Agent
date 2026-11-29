@@ -79,4 +79,4 @@ Minimum passing score: 75%.
 | Code, tests, results | `Day-17/01-Code/day17-llmops-helpdesk/` |
 | Evidence | `Day-17/03-Evidence/` (index: `evidence-index.md`) |
 | CI | `Day-17/.github/workflows/eval-ci.yml` |
-| Google Doc | recorded in `DAILY_PROGRESS.md` |
+| Google Doc | https://docs.google.com/document/d/1dyBFvdNYuS3SeTPB_tOkwuJIe7-R_t94cRq7XCNq1JM/edit |
