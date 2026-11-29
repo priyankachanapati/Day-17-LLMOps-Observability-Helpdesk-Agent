@@ -1,0 +1,35 @@
+benchmark-2 · baseline · 30 requests (saved records, no model call)
+
+item   kind     latency calls  prompt  compl cached   cost USD  cache  correct  tools
+W01    kb        2184ms     2    2092    145   1024   0.000324  miss   True     search_kb:ok
+W02    kb        1233ms     2    2067    156      0   0.000404  miss   True     search_kb:ok
+W03    kb        1397ms     2    2064    136      0   0.000391  miss   True     search_kb:ok
+W04    kb        1280ms     2    2206    143    512   0.000378  miss   True     search_kb:ok
+W17    ticket    1071ms     2    1306    102    512   0.000219  miss   True     get_ticket:ok
+W05    kb        1169ms     2    2123    114    512   0.000348  miss   True     search_kb:ok
+W01r1  kb        1531ms     2    2092    145      0   0.000401  miss   True     search_kb:ok
+W06    kb        1225ms     2    1973    114      0   0.000364  miss   True     search_kb:ok
+W07    kb        1445ms     2    2119    109      0   0.000383  miss   True     search_kb:ok
+W04r1  kb        1571ms     2    2204    141    512   0.000377  miss   True     search_kb:ok
+W08    kb        1171ms     2    2102     96    512   0.000334  miss   True     search_kb:ok
+W09    kb        1425ms     2    2198    141    512   0.000376  miss   True     search_kb:ok
+W18    ticket     862ms     2    1304    127    512   0.000233  miss   True     get_ticket:ok
+W08r1  kb        1377ms     2    2102     96   1024   0.000296  miss   True     search_kb:ok
+W10    kb        2845ms     2    2159    146   1024   0.000335  miss   True     search_kb:ok
+W11    kb        2280ms     2    2230    172      0   0.000438  miss   True     search_kb:ok
+W09r1  kb        1251ms     2    2196    143      0   0.000415  miss   True     search_kb:ok
+W12    kb        1155ms     2    2220    144      0   0.000419  miss   True     search_kb:ok
+W02r1  kb        1750ms     2    2067    157    512   0.000366  miss   True     search_kb:ok
+W13    kb        1439ms     2    2165    151      0   0.000415  miss   True     search_kb:ok
+W19    ticket     886ms     2    1306     99   1024   0.000179  miss   True     get_ticket:ok
+W14    kb        1610ms     2    2121    185      0   0.000429  miss   True     search_kb:ok
+W12r1  kb        1453ms     2    2222    134    512   0.000375  miss   True     search_kb:ok
+W15    kb        1046ms     2    2007    117    512   0.000333  miss   True     search_kb:ok
+W16    kb        1305ms     2    2183     98    512   0.000348  miss   True     search_kb:ok
+W06r1  kb        1234ms     2    1973    114   1024   0.000288  miss   True     search_kb:ok
+W20    ticket    1237ms     2    1306    102    512   0.000219  miss   True     get_ticket:ok
+W16r1  kb        1352ms     2    2183    130    512   0.000367  miss   True     search_kb:ok
+W10r1  kb        1231ms     2    2159    146    512   0.000373  miss   True     search_kb:ok
+W14r1  kb        1669ms     2    2121    195   1024   0.000358  miss   True     search_kb:ok
+
+success 30/30 · correct 30/30 · tokens 64,568 · cost $0.010486 ($0.000350/task) · latency p50 1329 ms, p95 2237 ms, mean 1423 ms

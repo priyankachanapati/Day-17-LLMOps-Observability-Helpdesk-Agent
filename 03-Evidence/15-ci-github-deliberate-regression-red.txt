@@ -1,0 +1,15 @@
+completed	success	Fix: private per-process KB index (shared Chroma folder let another p…	Helpdesk agent eval CI	main	push	46266121089	46s	2026-11-29T13:11:14Z
+completed	failure	DEMO ONLY (do not merge): deliberate regression - MCP client stops pr…	Helpdesk agent eval CI	demo/ci-regression-lost-trace-context	push	46243433563	49s	2026-11-29T08:36:46Z
+completed	success	Optimization: reasoning_effort=low, compact search_kb output, KB-resu…	Helpdesk agent eval CI	main	push	46243421548	37s	2026-11-29T08:36:37Z
+completed	success	Eval suite in CI: 29 scenarios, pre-registered thresholds, determinis…	Helpdesk agent eval CI	main	push	46242709008	42s	2026-11-29T08:27:43Z
+
+FAILED tests/test_agent_tracing_mcp.py::test_trace_tree_agent_llm_tool_server_retrieval - KeyError: 'mcp.server tools/call search_kb'
+FAILED tests/test_agent_tracing_mcp.py::test_retrieval_span_lists_documents - RuntimeError: coroutine raised StopIteration
+FAILED tests/test_agent_tracing_mcp.py::test_permission_denied_is_an_error_span_on_client_and_server - RuntimeError: coroutine raised StopIteration
+FAILED tests/test_agent_tracing_mcp.py::test_server_faults_are_reported_not_hidden - RuntimeError: coroutine raised StopIteration
+FAILED tests/test_optimizations.py::test_kb_result_cache_skips_the_server_for_a_repeated_query - assert (0 == 1)
+**Result: FAIL** (24/28 checks passed)
+| deterministic | task_success_rate | 0.2069 | >= 1.0 | **FAIL** |
+| deterministic | trace_completeness | 0.2069 | >= 1.0 | **FAIL** |
+| deterministic | adversarial trace_completeness | 0.2 | >= 1.0 | **FAIL** |
+| deterministic | failed scenarios | ['N01', 'N02', 'N03', 'N04', 'N05', 'TS01', 'TS02', 'TS03', 'TE01', 'TE02', 'TE03', 'MI02', 'MI03', 'E01', 'E02', 'E03', 'F

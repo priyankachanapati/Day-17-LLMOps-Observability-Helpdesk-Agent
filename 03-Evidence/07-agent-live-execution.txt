@@ -1,0 +1,25 @@
+
+[1] Who has to approve an expense claim above USD 1,000?
+    answer      : Expense claims over USD 1,000 must be approved by **both the employee’s line manager and the department head**.
+    tool calls  : search_kb=ok
+    model calls : 2   tokens in/out/total: 1915/74/1989 (cached 512)   est. cost: $0.000293
+    latency     : 2242 ms   status: success   response cache hit: False
+    trace id    : 56e1a92ead5face04b0d4e99d6821a92   config: optimized
+
+[2] Can I install software that is not in the Software Centre?
+    answer      : You may only install software that is available in the Brightlake Software Centre.  
+If you need a program that isn’t listed, you must first obtain approval from IT by opening a ticket in TechDesk. Let me know if you’d like me to create that request for you.
+    tool calls  : search_kb=ok
+    model calls : 2   tokens in/out/total: 1611/147/1758 (cached 0)   est. cost: $0.000330
+    latency     : 1227 ms   status: success   response cache hit: False
+    trace id    : 32bde33bcfc1a2df9cdd7d1483ae1c1a   config: optimized
+
+[3] Who has to approve an expense claim above USD 1,000?
+    answer      : Expense claims over USD 1,000 must be approved by **both the employee’s line manager and the department head**.
+    tool calls  : -
+    model calls : 0   tokens in/out/total: 0/0/0 (cached 0)   est. cost: $0.000000
+    latency     : 0 ms   status: success   response cache hit: True
+    trace id    : aa9553a5951505f0284976f2a1003002   config: optimized
+
+saved results/demo/ask-demo.json
+traces exported to Phoenix: http://localhost:6006  (project day17-helpdesk-agent)

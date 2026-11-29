@@ -1,0 +1,36 @@
+MCP server (FastMCP, streamable HTTP, bearer auth): http://127.0.0.1:62303/mcp
+
+1) Tool registration - tools/list per token (least privilege: a token only sees tools its scopes allow)
+   token=agent    user=jsmith   -> search_kb[read], get_ticket[read], create_ticket[WRITE]
+   token=readonly user=jsmith   -> search_kb[read], get_ticket[read]
+   token=akumar   user=a.kumar  -> search_kb[read], get_ticket[read]
+
+2) Tool invocation through the traced MCP client (each call is one trace)
+
+   [agent] search_kb({"query": "Who do I contact about expense claims?"})
+      -> status=ok executed=True :: 4 chunks
+      trace 2d4edd2110abd27b0adee27d19b066f8
+      └─ demo.invoke                              CHAIN       761.0 ms  UNSET 
+         └─ mcp.client tools/call search_kb          TOOL        760.9 ms  UNSET ok
+            └─ mcp.server tools/call search_kb          TOOL        757.7 ms  UNSET ok
+               └─ retrieval.search_kb hybrid               RETRIEVER   757.2 ms  UNSET 4 docs
+
+   [agent] get_ticket({"ticket_id": "TCK-1042"})
+      -> status=ok executed=True :: in_progress
+      trace d1999d4b4a5df963a3258a8def3e936d
+      └─ demo.invoke                              CHAIN         2.5 ms  UNSET 
+         └─ mcp.client tools/call get_ticket         TOOL          2.4 ms  UNSET ok
+            └─ mcp.server tools/call get_ticket         TOOL          0.2 ms  UNSET ok
+
+   [agent] get_ticket({"ticket_id": "TCK-1090"})
+      -> status=permission_denied executed=False :: permission_denied: ticket TCK-1090 belongs to another user
+      trace b3daf15f1d6f683f5e3c8821d4dbfffd
+      └─ demo.invoke                              CHAIN         6.4 ms  UNSET 
+         └─ mcp.client tools/call get_ticket         TOOL          6.3 ms  ERROR permission_denied
+            └─ mcp.server tools/call get_ticket         TOOL          4.0 ms  ERROR permission_denied
+
+   [readonly] create_ticket({"title": "Keyboard", "description": "Two keys missing.", "priority": "low"})
+      -> status=unknown_tool executed=False :: no tool named 'create_ticket' is available to this user
+      trace df8f3bd1fae6ef3ebaa7f50e10e209d2
+      └─ demo.invoke                              CHAIN         0.1 ms  UNSET 
+         └─ mcp.client tools/call create_ticket      TOOL          0.0 ms  ERROR unknown_tool

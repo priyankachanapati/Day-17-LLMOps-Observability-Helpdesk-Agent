@@ -1,0 +1,35 @@
+benchmark-2 · optimized · 30 requests (saved records, no model call)
+
+item   kind     latency calls  prompt  compl cached   cost USD  cache  correct  tools
+W01    kb        2089ms     2    1856     74    512   0.000284  miss   True     search_kb:ok
+W02    kb        1946ms     2    1860     68      0   0.000320  miss   True     search_kb:ok
+W03    kb        1352ms     2    1855     95      0   0.000335  miss   True     search_kb:ok
+W04    kb        1150ms     2    1828     77    512   0.000282  miss   True     search_kb:ok
+W17    ticket     924ms     2    1306     88    512   0.000210  miss   True     get_ticket:ok
+W05    kb        1187ms     2    1917     87      0   0.000340  miss   True     search_kb:ok
+W01r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W06    kb        1326ms     2    1807     88    512   0.000285  miss   True     search_kb:ok
+W07    kb        1399ms     2    1908     63      0   0.000324  miss   True     search_kb:ok
+W04r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W08    kb        1056ms     2    1896     57    512   0.000280  miss   True     search_kb:ok
+W09    kb        1349ms     2    1988     88   1024   0.000274  miss   True     search_kb:ok
+W18    ticket    1094ms     2    1304     87      0   0.000248  miss   True     get_ticket:ok
+W08r1  kb           1ms     0       0      0      0   0.000000  HIT    True     -
+W10    kb        2778ms     2    1947     97    512   0.000312  miss   True     search_kb:ok
+W11    kb        2286ms     2    2013    127      0   0.000378  miss   True     search_kb:ok
+W09r1  kb           1ms     0       0      0      0   0.000000  HIT    True     -
+W12    kb        1110ms     2    2008     75      0   0.000346  miss   True     search_kb:ok
+W02r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W13    kb        1180ms     2    1953    113      0   0.000361  miss   True     search_kb:ok
+W19    ticket     954ms     2    1306     60    512   0.000193  miss   True     get_ticket:ok
+W14    kb        1405ms     2    1908    103      0   0.000348  miss   True     search_kb:ok
+W12r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W15    kb         908ms     2    1831     86    512   0.000288  miss   True     search_kb:ok
+W16    kb        1107ms     2    1972     67    512   0.000298  miss   True     search_kb:ok
+W06r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W20    ticket     821ms     2    1306     88    512   0.000210  miss   True     get_ticket:ok
+W16r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W10r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+W14r1  kb           0ms     0       0      0      0   0.000000  HIT    True     -
+
+success 30/30 · correct 30/30 · tokens 37,457 · cost $0.005917 ($0.000197/task) · latency p50 1074 ms, p95 2198 ms, mean 914 ms
